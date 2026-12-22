@@ -2,6 +2,28 @@
 
 ## unreleased
 
+### Fixed
+
+* `includes/` 未実装の間も `npm run lint:php` が落ちないよう、`includes/Plugin.php` のプレースホルダとプラグイン本体・`uninstall.php` の最小ヘッダーを追加した。`phpcs.xml.dist` / `phpcs.wpcs.xml.dist` を S2J Content Dates に合わせた。
+
+## 0.0.1 - 2026-12-22
+
+### Fixed
+
+* `src/` 未実装の間も `npm run lint` が落ちないよう、ESLint に `--no-error-on-unmatched-pattern`、Stylelint に `--allow-empty-input` を付けた。空だった `eslint.config.js` を S2J Content Dates と同型の設定にした。
+
+### Added
+
+* `.cursor/rules/japanese-locale.mdc`: Cursor エージェント向け日本語ロケールルール (中国語・簡体字語彙の混入防止。README、`docs/**`、CHANGELOG 等)
+* `scripts/sync-package-lock-version.mjs` と npm `version:sync:lock` / `version:check:lock`: `package.json` の `version` を `package-lock.json` のルートバージョンに同期 (`--check` で差分のみ検証)
+* `scripts/apply-heading-tags.py` と npm `docs:heading-tags`: `docs_mod/**`・`docs/**` の ATX 見出しに `{@<doc>:s…}` 形式のタグを付与 (`CHANGELOG.md` は対象外。コードブロック内、各ファイル先頭見出しも対象外)
+
+### Changed
+
+* **repo**: `.gitignore`: ローカル向け `*.code-workspace` を除外し、共有 `.cursor/rules/**` を追跡対象に含める
+* 開発依存 npm を更新 (Rollup v5、Sass v2、Vite v8.4.5、`@s2j/docs-linter` v1.0.41、ESLint v10.17、`@typescript-eslint/*` v8.76、`@wordpress/*` パッチ版等)
+* Composer 開発依存を更新 (`wordpress-stubs` v6.9.12、`nikic/php-parser` v5.10.0等、`composer.lock`)
+
 ## 0.0.1 - 2026-11-20
 
 ### Changed
